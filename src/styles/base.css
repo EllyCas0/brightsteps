@@ -5,7 +5,7 @@
   --cream: #FFF9ED;
   --line: rgba(105, 211, 193, 0.45);
   --teal: #69D3C1;
-  --teal-strong: #69D3C1;
+  --teal-strong: #38BCA9;
   --coral: #FF6658;
   --orange: #FF9A3D;
   --gold: #FFD052;
@@ -66,7 +66,14 @@ button {
     box-shadow 140ms ease,
     border-color 140ms ease,
     background-color 140ms ease,
+    filter 140ms ease,
     color 140ms ease;
+}
+
+@media (hover: hover) {
+  button:hover:not(:disabled) {
+    filter: brightness(0.95) saturate(1.12);
+  }
 }
 
 button:disabled {

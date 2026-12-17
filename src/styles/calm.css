@@ -112,7 +112,7 @@
 
 .calm-zone-page .primary-button:hover:not(:disabled),
 .calm-zone-page .primary-button:focus-visible {
-  background: #69C77B;
+  background: #4BB562;
   box-shadow: 0 12px 24px rgba(23, 63, 115, 0.32);
 }
 

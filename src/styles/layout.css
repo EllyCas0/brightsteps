@@ -1044,7 +1044,7 @@ h2 {
 .secondary-button:focus-visible {
   border-color: rgba(105, 211, 193, 0.58);
   color: var(--ink);
-  background: var(--bg-mint);
+  background: #D0F0E9;
   box-shadow: 0 12px 22px rgba(23, 63, 115, 0.12);
   transform: translateY(-2px);
 }
@@ -1059,7 +1059,7 @@ h2 {
 .danger-button:focus-visible {
   border-color: var(--coral);
   color: #173F73;
-  background: var(--bg-coral);
+  background: #FFDED8;
   box-shadow: 0 12px 22px rgba(255, 102, 88, 0.14);
   transform: translateY(-2px);
 }
