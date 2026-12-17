@@ -1,4 +1,5 @@
 import { getTodayKey } from '../lib/storage.js';
+import { normalizeCustomAvatar } from './avatarBuilder.js';
 
 export const supportLevelDetails = [
   {
@@ -167,11 +168,13 @@ export const moodAvatarMap = {
 };
 
 export function normalizeAvatar(avatar) {
+  if (avatar?.type === 'custom') return normalizeCustomAvatar(avatar);
   if (avatarOptions.some((option) => option.key === avatar)) return avatar;
   return defaultProfile.avatar;
 }
 
 export function getMoodAvatar(mood, avatar = defaultProfile.avatar) {
+  if (avatar?.type === 'custom') return { ...normalizeCustomAvatar(avatar), mood };
   const avatarMoods = moodAvatarMap[avatar] || moodAvatarMap[defaultProfile.avatar];
   return avatarMoods?.[mood] || avatar;
 }

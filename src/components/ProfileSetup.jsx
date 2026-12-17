@@ -2,12 +2,12 @@ import React, { useContext, useState } from 'react';
 import { ArrowLeft, Baby, Check, ChevronRight } from 'lucide-react';
 import { LanguageContext, useT } from '../data/translations.js';
 import { Avatar } from './VisualAsset.jsx';
+import { avatarFeatures, normalizeCustomAvatar } from '../data/avatarBuilder.js';
 import { asChoiceArray } from '../lib/collections.js';
 import { backgroundTopics, getBackgroundTopic } from '../data/backgroundTopics.jsx';
 import backgroundIcon from '../assets/theme-icons/icon_background.png';
 import defaultBackgroundIcon from '../assets/theme-icons/default.png';
 import {
-  avatarOptions,
   choiceSets,
   defaultProfile,
   getCommunicationOptions,
@@ -402,30 +402,30 @@ function MultiChoice({ label, values, options, onChange, hideLabel = false }) {
 function AvatarPicker({ value, onChange }) {
   const t = useT();
   return (
-    <fieldset className="avatar-picker">
-      <legend>{t('Avatar')}</legend>
-      <div className="avatar-choice-list">
-        {avatarOptions.map((option) => (
-          <button
-            key={option.key}
-            type="button"
-            className={value === option.key ? 'avatar-choice selected' : 'avatar-choice'}
-            aria-pressed={value === option.key}
-            onClick={() => onChange(option.key)}
-          >
-            <Avatar avatar={option.key} name={t(option.label)} size="large" />
-            <strong>{t(option.label)}</strong>
-          </button>
-        ))}
-      </div>
-    </fieldset>
+    <div className="avatar-builder">
+      {avatarFeatures.map(({ key, label, options }) => (
+        <fieldset className="avatar-picker" key={key}>
+          <legend>{t(label)}</legend>
+          <div className="avatar-feature-options">
+            {options.map(([id, name]) => (
+              <button key={id} type="button" className={`avatar-feature-option${value[key] === id ? ' selected' : ''}`}
+                aria-pressed={value[key] === id} onClick={() => onChange({ ...value, [key]: id })}>
+                {key === 'hairStyle' ? <Avatar avatar={{ ...value, hairStyle: id }} size="small" name={t(name)} /> : <span className="avatar-color-swatch" style={{ backgroundColor: id }} aria-hidden="true" />}
+                <span>{t(name)}</span>
+                {value[key] === id && <Check size={16} aria-hidden="true" />}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+    </div>
   );
 }
 
 export function ChildAvatarSetup({ profile, onChoose }) {
   const t = useT();
   const language = useContext(LanguageContext);
-  const [selected, setSelected] = useState(profile.avatar || defaultProfile.avatar);
+  const [selected, setSelected] = useState(() => normalizeCustomAvatar(profile.avatar));
 
   return (
     <main className="onboarding child-avatar-screen">
@@ -434,8 +434,8 @@ export function ChildAvatarSetup({ profile, onChoose }) {
           <Avatar avatar={selected} name={profile.name || 'Child'} size="hero" />
           <div>
             <p className="eyebrow">{t('Child choice')}</p>
-            <h1>{t('Choose your Mini-Me')}</h1>
-            <p>{profile.name || (language === 'es' ? 'Tu niño' : 'Your child')} {language === 'es' ? 'puede escoger la imagen que quiere usar en BrightSteps.' : 'can pick the picture they want to use in BrightSteps.'}</p>
+            <h1>{t('Build your Mini-Me')}</h1>
+            <p>{language === 'es' ? '¡Hazlo a tu manera! Elige tu piel, cabello y ojos.' : 'Make it your own! Choose your skin, hair and eyes.'}</p>
           </div>
         </div>
         <AvatarPicker value={selected} onChange={setSelected} />

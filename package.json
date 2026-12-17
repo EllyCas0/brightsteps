@@ -11,5 +11,6 @@
     "react-dom": "19.2.7",
     "lucide-react": "1.18.0"
   },
-  "devDependencies": {}
+  "devDependencies": {},
+  "version": "0.5.0"
 }

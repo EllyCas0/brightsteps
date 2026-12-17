@@ -257,6 +257,67 @@ legend {
   border: 0;
 }
 
+.custom-avatar-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.avatar-builder {
+  display: grid;
+  gap: 8px;
+}
+
+.avatar-builder legend {
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.avatar-feature-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.avatar-feature-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  color: var(--ink);
+  background: var(--bg-cream);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.avatar-feature-option.selected {
+  border-color: #327F75;
+  background: var(--bg-mint);
+}
+
+.avatar-feature-option:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.avatar-color-swatch {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgb(0 0 0 / 15%);
+  border-radius: 50%;
+}
+
+@media (max-width: 520px) {
+  .avatar-feature-option { flex: 1 1 42%; }
+}
+
 .child-avatar-screen {
   align-items: center;
 }
